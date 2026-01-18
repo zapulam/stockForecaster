@@ -1,0 +1,35 @@
+{
+  "scraping": {
+    "listings_url": "https://datahub.io/core/nasdaq-listings/r/nasdaq-listed.csv",
+    "output_dir": "data",
+    "max_retries": 10,
+    "backoff_start": 1.0,
+    "backoff_factor": 1.25,
+    "timeout": 30,
+    "request_delay": 1.0,
+    "max_workers": 5,
+    "skip_existing": true,
+    "fromdate": "2010-01-01",
+    "todate": "2030-01-01",
+    "limit": "9999"
+  },
+
+  "features": {
+    "shift": 1,
+    "horizons": {
+        "1d": 1,
+        "1w": 5,
+        "1m": 21,
+        "1y": 252
+    },
+    "sma_windows": [20, 50, 200],
+    "vol_windows": [5, 21, 63, 252],
+    "z_windows": [20, 63],
+    "range_windows": [20, 252],
+    "atr_window": 14,
+    "upfrac_windows": [5, 21],
+    "lag_returns": 10,
+    "cumret_windows": [5, 21, 63, 252]
+  }
+  
+}
